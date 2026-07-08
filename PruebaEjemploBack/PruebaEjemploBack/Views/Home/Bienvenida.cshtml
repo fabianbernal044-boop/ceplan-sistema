@@ -1,0 +1,30 @@
+@{
+    ViewData["Title"] = "Bienvenida";
+}
+
+<div class="welcome-wrapper">
+    <div class="welcome-card">
+        <div class="welcome-icon">
+            <img src="~/images/cohete-check.svg" alt="Éxito" asp-append-version="true" />
+        </div>
+        <h2 class="welcome-title">
+    @if (!string.IsNullOrEmpty(ViewBag.NombreUsuario))
+    {
+        @:¡Bienvenida, @ViewBag.NombreUsuario!
+    }
+    else
+    {
+        @:¡Bienvenida!
+    }
+</h2>
+        <p class="welcome-text">
+            Su cuenta en el aplicativo <strong>@ViewBag.NombreApp</strong> está activada.
+        </p>
+        <p class="welcome-text mb-4">
+            Ya puede iniciar sesión.
+        </p>
+        <a href="@Url.Action("Login", "Auth")" class="btn btn-primary w-100 welcome-btn">
+            Iniciar sesión
+        </a>
+    </div>
+</div>

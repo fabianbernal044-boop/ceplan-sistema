@@ -1,0 +1,34 @@
+@* _Sidebar.cshtml *@
+<div id="sidebarOverlay" class="sidebar-fixed">
+    
+    <!-- Parte Superior -->
+    <div class="sidebar-top d-flex flex-column align-items-center">
+        <div class="mb-4 text-center">
+            <i class="bi bi-list fs-3 text-secondary" style="cursor:pointer;" id="inlineToggleBtn"></i>
+        </div>
+
+        <!-- Navegación de Iconos puros -->
+        <nav class="nav flex-column align-items-center">
+            <a href="#" class="nav-link" title="Inicio">
+                <i class="bi bi-house-door fs-4"></i>
+            </a>
+            <a href="#" class="nav-link" title="Instituciones">
+                <i class="bi bi-building fs-4"></i>
+            </a>
+            <!-- Ícono Activo (Mi Perfil) -->
+            <a href="#" class="nav-link active" title="Mi Perfil">
+                <i class="bi bi-person-vcard fs-4"></i>
+            </a>
+            <a href="#" class="nav-link" title="Buscar">
+                <i class="bi bi-search fs-4"></i>
+            </a>
+        </nav>
+    </div>
+
+    <!-- parte inferior boton de logout -->
+    <div class="sidebar-bottom">
+        <button type="button" class="btn btn-link btn-logout-icon p-0" data-bs-toggle="modal" data-bs-target="#logoutConfirmModal" title="Cerrar Sesión">
+            <i class="bi bi-box-arrow-right fs-4"></i>
+        </button>
+    </div>
+</div>

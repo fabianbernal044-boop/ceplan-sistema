@@ -1,0 +1,418 @@
+/* ==========================================
+   INTERFAZ DE LOGIN (ESTILO FIGMA)
+   ========================================== */
+body {
+    font-family: 'Inter', sans-serif !important;
+}
+
+.login-tab-container {
+    display: flex;
+    width: 100%;
+}
+
+.login-btn-custom-tab {
+    background-color: #FFFFFF !important;
+    color: #7A869A !important;
+    border: 1px solid #C4C4C4 !important;
+    font-size: 0.85rem !important;
+    letter-spacing: 0.5px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#docDni + .login-btn-custom-tab {
+    border-top-left-radius: 6px !important;
+    border-bottom-left-radius: 6px !important;
+    border-right: none !important;
+}
+#docCe + .login-btn-custom-tab {
+    border-top-right-radius: 6px !important;
+    border-bottom-right-radius: 6px !important;
+}
+
+.btn-check:checked + .login-btn-custom-tab {
+    background-color: #7A869A !important;
+    color: #FFFFFF !important;
+    border-color: #7A869A !important;
+}
+
+.login-input-container {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+}
+
+.login-input-figma {
+    border: 1px solid #C4C4C4 !important;
+    border-radius: 6px !important;
+    padding-left: 38px !important;
+    font-size: 0.88rem !important;
+    height: 44px !important;
+    color: #333333 !important;
+    width: 100% !important;
+    box-shadow: none !important;
+}
+
+.login-input-figma::placeholder {
+    color: #A0A0A0 !important;
+}
+
+.login-icon-left {
+    position: absolute !important;
+    left: 14px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    color: #A0A0A0 !important;
+    font-size: 1.1rem !important;
+    z-index: 10 !important;
+}
+
+.login-btn-toggle-eye {
+    position: absolute !important;
+    right: 14px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    color: #A0A0A0 !important;
+    font-size: 1.1rem !important;
+    z-index: 10 !important;
+    padding: 0 !important;
+    cursor: pointer;
+}
+
+.login-btn-figma-blue {
+    background-color: #8FAED4 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 6px !important;
+    height: 44px !important;
+    font-size: 0.95rem !important;
+    font-weight: 500 !important;
+    transition: background-color 0.2s ease, box-shadow 0.2s;
+    width: 100% !important;
+    display: block !important;
+}
+
+.login-btn-figma-blue.active {
+    background-color: #0056B3 !important;
+    cursor: pointer;
+}
+
+/* --- ESTILOS GLOBALES --- */
+body {
+    background-color: #F8F9FA;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+.bg-institucional-red {
+    background-color: #8B1D22;
+}
+
+/* --- BLOQUES DEL FOOTER INSTITUCIONAL --- */
+.figma-footer-block {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    color: #FFFFFF;
+    font-size: 0.72rem;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.bg-peru-red { 
+    background-color: #C8152B; 
+    font-size: 0.9rem; 
+    font-weight: 700; 
+    letter-spacing: 0.5px; 
+}
+
+.bg-peru-darkgray { 
+    background-color: #51565A; 
+    max-width: 160px; 
+}
+
+.bg-peru-lightgray { 
+    background-color: #98999A; 
+    max-width: 160px; 
+}
+
+/* ==========================================
+   ESTRUCTURA PRINCIPAL (SIDEBAR + CONTENIDO)
+   ========================================== */
+.app-container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0; /* importante para evitar desbordamientos */
+    transition: all 0.3s ease;
+}
+
+/* Sidebar estilo Figma (colapsable, no overlay) */
+.sidebar-fixed {
+    width: 90px;
+    background-color: #ffffff;
+    border-right: 1px solid #dee2e6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+    transition: all 0.3s ease;
+    z-index: 1030;
+    flex-shrink: 0; /* no se encoja */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Cuando se oculta, se desplaza hacia fuera y el contenido ocupa el espacio */
+.sidebar-fixed.hidden {
+    margin-left: -90px;
+}
+
+/* Estilos para los enlaces de iconos de la Sidebar */
+.sidebar-fixed .nav-link {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    color: #6c757d;
+    margin-bottom: 15px;
+    transition: background-color 0.2s;
+}
+
+.sidebar-fixed .nav-link:hover, 
+.sidebar-fixed .nav-link.active {
+    background-color: #ffe9e9;
+    color: #c01736;
+}
+
+/* Botón de cerrar sesión abajo */
+.btn-logout-icon {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    color: #da0e22;
+}
+
+/* Oculta el botón hamburguesa del navbar cuando la sidebar está abierta */
+.sidebar-fixed:not(.hidden) ~ .main-content #sidebarToggleBtn {
+    display: none !important;
+}
+
+/* Altura fija del navbar para evitar saltos visuales */
+header.container-fluid {
+    height: 66px; /* Ajusta este valor si tu navbar es más alto o bajo */
+}
+
+/* ==========================================
+   FONDO DE PANTALLA DE LOGIN
+   ========================================== */
+.login-background {
+    background: #F8F9FA url('/images/LoginFondo.svg') no-repeat center center;
+    background-size: cover;
+    min-height: calc(80vh - 100px);
+}
+
+/* ==========================================
+   PANTALLA DE BIENVENIDA
+   ========================================== */
+
+/* Fondo vectorial a pantalla completa */
+.welcome-wrapper {
+    background: url('/images/BienvenidaFondo.svg') no-repeat center center;
+    background-size: cover;
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+}
+
+/* Tarjeta central */
+.welcome-card {
+    background: #ffffff;
+    border-radius: 16px;
+    max-width: 420px;
+    width: 90%;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+/* Contenedor del ícono del cohete */
+.welcome-icon {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+}
+
+.welcome-icon img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+/* Título */
+.welcome-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1E293B;
+    margin-bottom: 0.75rem;
+}
+
+/* Texto descriptivo */
+.welcome-text {
+    font-size: 0.95rem;
+    color: #475569;
+    margin-bottom: 0.25rem;
+}
+
+/* Botón de inicio de sesión */
+.welcome-btn {
+    background-color: #0056B3;
+    border: none;
+    font-weight: 600;
+    padding: 0.75rem;
+    font-size: 1rem;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.welcome-btn:hover {
+    background-color: #004494;
+}
+
+/* ==========================================
+   TOAST DE SESIÓN EXPIRADA
+   ========================================== */
+.custom-toast {
+    position: fixed;
+    bottom: 80px;
+    right: 24px;
+    background-color: #e6f0fa;
+    border: 1px solid rgba(0, 86, 179, 0.15);
+    border-left: 5px solid #0056b3;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 86, 179, 0.06);
+    width: 380px;
+    max-width: 90vw;
+    z-index: 2000;
+    overflow: hidden;
+    animation: fadeInUpSmooth 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+/* Estado de ocultación con animación */
+.custom-toast.d-none {
+    display: block !important; /* anular display:none de Bootstrap para poder animar */
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s 0.35s;
+    visibility: hidden;
+}
+
+.custom-toast:not(.d-none) {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    visibility: visible;
+}
+
+.custom-toast-content {
+    padding: 16px;
+    position: relative;
+}
+
+.toast-icon-container {
+    color: #0056b3;
+    font-size: 1.2rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.toast-message {
+    color: #1e293b;
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.5;
+    padding-right: 20px;
+}
+
+/* Botón de cierre con transición */
+.btn-close-toast {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    color: #94a3b8;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s ease, transform 0.2s ease;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+.btn-close-toast:hover {
+    color: #334155;
+    background-color: rgba(0, 0, 0, 0.05);
+    transform: rotate(90deg);
+}
+
+/* Barra de progreso inferior mejorada */
+.toast-progress-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    border-radius: 0 4px 4px 0;
+    background: linear-gradient(90deg, #0056b3, #3b82f6);
+    width: 100%;
+    animation: shrinkWidthSmooth 7s ease-in-out forwards;
+    transform-origin: left center;
+}
+
+/* Animaciones mejoradas */
+@keyframes fadeInUpSmooth {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes shrinkWidthSmooth {
+    from {
+        width: 100%;
+    }
+    to {
+        width: 0%;
+    }
+}

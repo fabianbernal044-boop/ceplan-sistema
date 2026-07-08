@@ -1,0 +1,39 @@
+## =====================
+## General
+## =====================
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+## =====================
+## Backend (.NET)
+## =====================
+**/bin/
+**/obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+packages/
+*.nupkg
+**/Properties/launchSettings.json
+
+## =====================
+## Frontend (Node / TypeScript)
+## =====================
+node_modules/
+*.tsbuildinfo
+
+## =====================
+## Configuración sensible
+## =====================
+**/appsettings.Development.json
+
+## =====================
+## IDE / Editores
+## =====================
+.vscode/
+.idea/
+*.swp
+*~

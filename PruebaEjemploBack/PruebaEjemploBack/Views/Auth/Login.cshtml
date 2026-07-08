@@ -1,0 +1,88 @@
+@{
+    ViewData["Title"] = "Iniciar Sesión";
+}
+
+<div class="flex-grow-1 d-flex align-items-center justify-content-center w-100 py-5 login-background">
+    
+    <div class="w-100" style="max-width: 380px; padding: 0 10px;">
+        
+        <!-- cuadro de las credenciales a escribir -->
+        <div class="card border-0 shadow-sm p-4 bg-white mb-4" style="border-radius: 8px;">
+            
+            <!-- Selector de Documento Corregido -->
+            <div class="login-tab-container mb-4">
+                <input type="radio" class="btn-check" name="tipoDocumento" id="docDni" value="DNI" checked autocomplete="off">
+                <label class="btn login-btn-custom-tab flex-grow-1 fw-medium py-2" for="docDni">DNI</label>
+
+                <input type="radio" class="btn-check" name="tipoDocumento" id="docCe" value="CE" autocomplete="off">
+                <label class="btn login-btn-custom-tab flex-grow-1 fw-medium py-2" for="docCe">CE</label>
+            </div>
+
+            <div id="alertMessage" class="alert alert-danger d-none small py-2 text-center mb-3" role="alert"></div>
+
+            <form id="loginForm">
+                <!-- Campo: Usuario -->
+                <div class="mb-3">
+                    <label class="form-label text-dark small mb-1" style="font-weight: 500;">Usuario</label>
+                    <div class="login-input-container">
+                        <i class="bi bi-person login-icon-left"></i>
+                        <input type="text" class="form-control login-input-figma" id="numeroDocumento" name="numeroDocumento" placeholder="Ingresar usuario" required autocomplete="off">
+                    </div>
+                </div>
+
+                <!-- Campo: Contraseña -->
+                <div class="mb-3">
+                    <label class="form-label text-dark small mb-1" style="font-weight: 500;">Contraseña</label>
+                    <div class="login-input-container">
+                        <i class="bi bi-lock login-icon-left"></i>
+                        <input type="password" class="form-control login-input-figma" id="contrasena" name="contrasena" placeholder="Ingresar contraseña" required style="padding-right: 40px !important;">
+                        <button type="button" class="login-btn-toggle-eye" id="btnTogglePassword" tabindex="-1">
+                            <i class="bi bi-eye" id="eyeIcon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Link si olvido la contraseña -->
+                <div class="mb-4 text-start">
+                    <a href="#" class="text-primary small text-decoration-none" style="font-size: 0.78rem; font-weight: 500;">¿Olvidó su contraseña?</a>
+                </div>
+
+                <!-- Botón de Ingresar -->
+                <button type="submit" class="btn login-btn-figma-blue w-100 fw-medium" id="btnSubmit">
+                    Ingresar
+                </button>
+            </form>
+        </div>
+
+        <!-- RECUADRO DE SOPORTE -->
+        <div class="card border-0 shadow-sm p-3 bg-white d-flex flex-row align-items-center gap-3"
+             style="border-radius: 8px;">
+            <div class="d-flex align-items-center">
+                <img src="~/images/soporte.svg" alt="Soporte" style="width: 32px; height: 32px; object-fit: contain;"
+                     asp-append-version="true" />
+            </div>
+            <div class="lh-sm">
+                <span class="text-muted" style="font-size: 0.8rem;">¿Necesita ayuda?, <a href="#"class="text-primary text-decoration-none fw-medium">contacte con el área de soporte.</a></span>
+        </div> 
+    </div> 
+
+    <!-- TOAST DE SESIÓN EXPIRADA -->
+<div id="sessionTimeoutToast" class="custom-toast" style="opacity: 0; transform: translateY(20px) scale(0.95); pointer-events: none; visibility: hidden;">
+    <div class="custom-toast-content">
+        <div class="d-flex align-items-start gap-2">
+            <div class="toast-icon-container">
+                <i class="bi bi-info-circle-fill"></i>
+            </div>
+            <div class="toast-message">
+                Su sesión ha expirado debido a inactividad. Por favor, inicie sesión nuevamente.
+            </div>
+            <button type="button" class="btn-close-toast" onclick="closeToast()">&times;</button>
+        </div>
+    </div>
+    <div class="toast-progress-bar"></div>
+</div>
+</div> 
+
+@section Scripts {
+    <script src="~/js/login.js"></script>
+}

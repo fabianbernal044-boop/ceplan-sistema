@@ -1,0 +1,19 @@
+@{
+    ViewData["Title"] = "Cuenta Bloqueada";
+    int tiempoBloqueo = ViewBag.TiempoBloqueo ?? 15;
+}
+
+<div class="flex-grow-1 d-flex align-items-center justify-content-center w-100 py-5 login-background">
+    <div class="welcome-card">
+        <div class="welcome-icon bloqueo-icon">
+            <img src="~/images/soporte.svg" alt="Éxito" asp-append-version="true" />
+        </div>
+        <h2 class="welcome-title">Cuenta bloqueada temporalmente</h2>
+        <p class="welcome-text text-muted small px-3">
+            Has excedido el número máximo de intentos fallidos (3). 
+            Por seguridad, tu cuenta ha sido bloqueada durante 
+            <strong>@tiempoBloqueo minutos</strong>. 
+            Intenta nuevamente más tarde.
+        </p>
+    </div>
+</div>

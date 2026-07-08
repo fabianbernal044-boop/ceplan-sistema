@@ -1,0 +1,160 @@
+﻿@model PruebaEjemploBack.Models.PB_User
+@{
+    ViewData["Title"] = "Perfil de Usuario";
+}
+
+<div class="container-fluid flex-grow-1 p-0">
+    <div class="p-4" style="overflow-y: auto;">
+        <div class="mb-3">
+            <span class="text-muted small">Configuración de Perfíl</span>
+            <h3 class="fw-bold text-dark m-0">Perfíl de usuario</h3>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-3 p-4 bg-white mb-4">
+            <!-- Avatar y datos básicos -->
+            <div class="d-flex align-items-center mb-4">
+                <div class="rounded-circle bg-light d-flex align-items-end justify-content-center overflow-hidden position-relative" 
+                     style="width: 84px; height: 84px; background-image: url('@Url.Content("~/images/Vector-3.svg")'); background-size: cover; background-position: center;">
+                    <img src="~/images/User-male-1.svg" alt="Usuario" asp-append-version="true" 
+                         style="width: 80%; height: auto; object-fit: contain; margin-bottom: -2px;" />
+                </div>
+                <div class="ms-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <h4 class="fw-bold m-0 text-dark">@Model.PrimerApellido @Model.SegundoApellido, @Model.Nombres</h4>
+                        <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1" style="font-size: 0.7rem;">@Model.EstadoUsuario</span>
+                    </div>
+                    <p class="text-muted small m-0 fw-medium mt-1">@Model.Cargo</p>
+                    <p class="text-muted small m-0" style="font-size: 0.82rem;">@Model.Institucion</p>
+                </div>
+            </div>
+
+            <!-- Pestañas -->
+            <ul class="nav nav-tabs border-bottom mb-4 justify-content-center" id="profileTabs" role="tablist">
+                <li class="nav-item">
+                    <button class="nav-link active fw-bold text-primary border-0 border-bottom border-3 border-primary px-4 py-2" id="basic-tab" data-bs-toggle="tab" data-bs-target="#basic-info" type="button" role="tab">Información básica</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link text-muted border-0 px-4 py-2" disabled>Responsabilidades</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link text-muted border-0 px-4 py-2" disabled>Historial de responsabilidades</button>
+                </li>
+            </ul>
+
+            <!-- Contenido -->
+            <div class="tab-content" id="profileTabsContent">
+                <div class="tab-pane fade show active" id="basic-info" role="tabpanel">
+                    
+                    <!-- Fila 1: nombres y apellidos del usuario -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label text-secondary small fw-bold mb-1">Nombres</label>
+                            <input type="text" class="form-control bg-light border-0 py-2 text-dark" value="@Model.Nombres" readonly>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label text-secondary small fw-bold mb-1">Primer Apellido</label>
+                            <input type="text" class="form-control bg-light border-0 py-2 text-dark" value="@Model.PrimerApellido" readonly>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label text-secondary small fw-bold mb-1">Segundo Apellido</label>
+                            <input type="text" class="form-control bg-light border-0 py-2 text-dark" value="@Model.SegundoApellido" readonly>
+                        </div>
+                    </div>
+
+                    <!-- Fila 2: documentos personales -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label text-secondary small fw-bold mb-1">Tipo de Documento</label>
+                            <input type="text" class="form-control bg-light border-0 py-2 text-dark" value="@Model.TipoDocumento" readonly>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label text-secondary small fw-bold mb-1">N° de Documento</label>
+                            <input type="text" class="form-control bg-light border-0 py-2 text-dark" value="@Model.NumeroDocumento" readonly>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label text-secondary small fw-bold mb-1">Fecha de nacimiento</label>
+                            <input type="text" class="form-control bg-light border-0 py-2 text-dark" value="@Model.FechaNacimiento.ToString("dd / MM / yyyy")" readonly>
+                        </div>
+                    </div>
+
+                    <!-- Fila 3: nacionalidad, país y correo principal -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label text-secondary small fw-bold mb-1">Nacionalidad</label>
+                            <input type="text" class="form-control bg-light border-0 py-2 text-dark" value="@Model.Nacionalidad" readonly>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label text-secondary small fw-bold mb-1">Sexo</label>
+                            <input type="text" class="form-control bg-light border-0 py-2 text-dark" value="@Model.Sexo" readonly>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label text-secondary small fw-bold mb-1">Correo electrónico principal</label>
+                            <div class="input-group">
+                                <input type="email" class="form-control bg-light border-0 py-2 text-dark editable-field" 
+                                       value="@Model.CorreoPrincipal" data-field="CorreoPrincipal" readonly>
+                                <button class="btn btn-light border-0 edit-toggle-btn" type="button" data-target-field="CorreoPrincipal">
+                                    <i class="bi bi-pencil"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fila 4: correo secundario, telefono principal y telefono secundario -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label text-secondary small fw-bold mb-1">Correo secundario</label>
+                            <input type="email" class="form-control bg-light border-0 py-2 text-dark" value="@Model.CorreoSecundario" readonly>
+                        </div>
+                      
+                        <div class="col-md-4">
+                            <label class="form-label text-secondary small fw-bold mb-1">Teléfono Móvil</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control bg-light border-0 py-2 text-dark editable-field" 
+                                       value="@Model.TelefonoMovil" data-field="TelefonoMovil" readonly>
+                                <button class="btn btn-light border-0 edit-toggle-btn" type="button" data-target-field="TelefonoMovil">
+                                    <i class="bi bi-pencil"></i>
+                                </button>
+                            </div>
+                        </div>
+            
+                        <div class="col-md-4">
+                            <label class="form-label text-secondary small fw-bold mb-1">Teléfono secundario</label>
+                            <div class="input-group">
+                                <select class="form-select bg-light border-0 py-2 text-dark" 
+                                        style="max-width: 100px;" data-field="TipoTelefonoSecundario">
+                                    <option value="">Tipo</option>
+                                    <option value="Fijo" selected="@(Model.TipoTelefonoSecundario == "Fijo" ? "selected" : null)">Fijo</option>
+                                    <option value="Trabajo" selected="@(Model.TipoTelefonoSecundario == "Trabajo" ? "selected" : null)">Trabajo</option>
+                                    <option value="Otro" selected="@(Model.TipoTelefonoSecundario == "Otro" ? "selected" : null)">Otro</option>
+                                </select>
+                                <input type="text" class="form-control bg-light border-0 py-2 text-dark editable-field" 
+                                       value="@Model.TelefonoSecundario" data-field="TelefonoSecundario" readonly>
+                                <button class="btn btn-light border-0 edit-toggle-btn" type="button" data-target-field="TelefonoSecundario">
+                                    <i class="bi bi-pencil"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fila 5: Contratación -->
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label text-secondary small fw-bold mb-1">Tipo de Contratación</label>
+                            <input type="text" class="form-control bg-light border-0 py-2 text-dark" value="@Model.TipoContratacion" readonly>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label text-secondary small fw-bold mb-1">Fecha de contratación</label>
+                            <input type="text" class="form-control bg-light border-0 py-2 text-dark" value="@Model.FechaContratacion?.ToString("dd / MM / yyyy")" readonly>
+                        </div>
+                        <div class="col-md-4"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/profile-edit.js" asp-append-version="true"></script>
+}
