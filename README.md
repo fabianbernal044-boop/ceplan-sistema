@@ -31,4 +31,5 @@ Incluye login seguro con bloqueo temporal tras intentos fallidos, pantalla de bi
 
 ## Autor
 
-[Alejandro Bernal] – Desarrollo full-stack.
+[Fabian Alejandro Bernal] – Desarrollo full-stack.
+Si leyó esto, muchas gracias por su tiempo, espero les guste el resultado de la prueba, sin más, agradecimientos totales por elegirme para la prueba.
